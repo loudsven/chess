@@ -1,0 +1,109 @@
+import type { Board, Color, Coordinates, Piece } from '../types/board'
+import type { Castle, GameState } from '../types/game-state'
+import type { Move } from '../types/move'
+
+export const simulateMove = (move: Move, state: GameState): GameState => {
+	const { board, castle, halfMoveClock, fullMoveNumber, currentTurn } = state
+	const newBoard = new Map(board)
+	const piece = board.get(move.from)!
+
+	const [newHalfMoveClock, newFullMoveNumber] = updateCounters(
+		piece,
+		move,
+		board,
+		halfMoveClock,
+		fullMoveNumber,
+		currentTurn,
+	)
+
+	applyBasicMove(newBoard, move, piece)
+
+	if (move.type === 'castle') {
+		handleCastle(newBoard, move.to)
+	}
+
+	const newCastle = updateCastlingRights(piece, castle)
+	const newEnPassant = calculateEnPassant(move)
+
+	return {
+		board: newBoard,
+		currentTurn: toggleCurrentTurn(currentTurn),
+		enPassant: newEnPassant,
+		castle: newCastle,
+		halfMoveClock: newHalfMoveClock,
+		fullMoveNumber: newFullMoveNumber,
+	}
+}
+
+const updateCounters = (
+	piece: Piece,
+	move: Move,
+	board: Board,
+	halfMoveClock: number,
+	fullMoveNumber: number,
+	currentTurn: Color,
+): [number, number] => {
+	let newHalfMoveClock = halfMoveClock
+	let newFullMoveNumber = fullMoveNumber
+
+	if (piece.type === 'pawn' || move.type === 'castle' || board.has(move.to)) {
+		newHalfMoveClock = 0
+	} else {
+		newHalfMoveClock++
+	}
+
+	if (currentTurn === 'black') {
+		newFullMoveNumber++
+	}
+
+	return [newHalfMoveClock, newFullMoveNumber]
+}
+
+const applyBasicMove = (
+	board: Map<Coordinates, Piece>,
+	move: Move,
+	piece: Piece,
+) => {
+	board.set(move.to, piece)
+	board.delete(move.from)
+}
+
+const handleCastle = (board: Map<Coordinates, Piece>, to: Coordinates) => {
+	const castleMoves: Partial<Record<Coordinates, [Coordinates, Coordinates]>> =
+		{
+			g1: ['h1', 'f1'],
+			c1: ['a1', 'd1'],
+			g8: ['h8', 'f8'],
+			c8: ['a8', 'd8'],
+		}
+
+	const [rookFrom, rookTo] = castleMoves[to] || []
+	if (rookFrom && rookTo) {
+		const rook = board.get(rookFrom)!
+		board.set(rookTo, rook)
+		board.delete(rookFrom)
+	}
+}
+
+const updateCastlingRights = (piece: Piece, castle: Castle): Castle => {
+	if (piece.type !== 'king') return castle
+
+	if (piece.color === 'white') {
+		return { ...castle, whiteKingSide: false, whiteQueenSide: false }
+	} else {
+		return { ...castle, blackKingSide: false, blackQueenSide: false }
+	}
+}
+
+const calculateEnPassant = (move: Move): Coordinates | null => {
+	if (move.type !== 'double-step-pawn') return null
+
+	const file = move.from[0]
+	const rank = (Number(move.from[1]) + Number(move.to[1])) / 2
+
+	return (file + rank) as Coordinates
+}
+
+const toggleCurrentTurn = (turn: Color): Color => {
+	return turn === 'white' ? 'black' : 'white'
+}
