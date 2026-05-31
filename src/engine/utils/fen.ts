@@ -14,8 +14,8 @@ export const parseFen = (fen: string): GameState => {
 		currentTurnFen,
 		castleFen,
 		enPassantFen,
-		fullMovesFen,
 		halfMovesFen,
+		fullMovesFen,
 	] = fen.split(' ')
 
 	return {
@@ -23,8 +23,8 @@ export const parseFen = (fen: string): GameState => {
 		currentTurn: parseCurrentTurnFen(currentTurnFen),
 		castle: parseCastleFen(castleFen),
 		enPassant: parseEnPassantFen(enPassantFen),
-		fullMoves: Number(fullMovesFen),
-		halfMoves: Number(halfMovesFen),
+		fullMoveNumber: Number(fullMovesFen),
+		halfMoveClock: Number(halfMovesFen),
 	}
 }
 export const parseBoardFen = (boardFen: string): Board => {

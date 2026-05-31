@@ -11,7 +11,7 @@ export type GameState = {
 	board: Board
 	enPassant: EnPassant
 	currentTurn: Color
-	halfMoves: number
-	fullMoves: number
+	halfMoveClock: number
+	fullMoveNumber: number
 	castle: Castle
 }
