@@ -86,3 +86,22 @@ export const generateLongPiecePseudoLegalMoves = (
 
 	return moves
 }
+
+export const generateKingPseudoLegalMoves = (
+	from: Coordinates,
+	state: GameState,
+): Move[] => {
+	const moves: Move[] = []
+	const { board } = state
+	const king = board.get(from)!
+	const shifts = [...ROOK_SHIFTS, ...BISHOP_SHIFTS]
+
+	for (const shift of shifts) {
+		const candidate = applyShift(from, shift)
+		if (candidate && !isOccupiedByColor(candidate, board, king.color)) {
+			moves.push({ from, to: candidate })
+		}
+	}
+
+	return moves
+}
