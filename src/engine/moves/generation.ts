@@ -1,8 +1,8 @@
-import { KNIGHT_SHIFTS } from '../constants/moves'
+import { BISHOP_SHIFTS, KNIGHT_SHIFTS, ROOK_SHIFTS } from '../constants/moves'
 import type { Coordinates } from '../types/board'
 import type { GameState } from '../types/game-state'
-import type { Move } from '../types/move'
-import { isOccupiedByColor } from '../utils/board'
+import type { Move, Shift } from '../types/move'
+import { getOppositeColor, isOccupiedByColor } from '../utils/board'
 import { applyShift } from '../utils/moves'
 
 export const generatePseudoLegalMoves = (
@@ -15,13 +15,13 @@ export const generatePseudoLegalMoves = (
 		case 'pawn':
 			return []
 		case 'bishop':
-			return []
+			return generateLongPiecePseudoLegalMoves(from, state)
 		case 'knight':
 			return generateKnightPseudoLegalMoves(from, state)
 		case 'rook':
-			return []
+			return generateLongPiecePseudoLegalMoves(from, state)
 		case 'queen':
-			return []
+			return generateLongPiecePseudoLegalMoves(from, state)
 		case 'king':
 			return []
 		default:
@@ -43,5 +43,46 @@ export const generateKnightPseudoLegalMoves = (
 			moves.push({ from: from, to: candidate })
 		}
 	}
+	return moves
+}
+
+// rook, bishop and queen
+export const generateLongPiecePseudoLegalMoves = (
+	from: Coordinates,
+	state: GameState,
+): Move[] => {
+	const moves: Move[] = []
+	const { board } = state
+	const piece = board.get(from)!
+	let shifts: Shift[]
+
+	switch (piece.type) {
+		case 'rook':
+			shifts = ROOK_SHIFTS
+			break
+		case 'bishop':
+			shifts = BISHOP_SHIFTS
+			break
+		default:
+			shifts = [...ROOK_SHIFTS, ...BISHOP_SHIFTS]
+	}
+
+	for (const shift of shifts) {
+		let candidate = applyShift(from, shift)
+		while (candidate) {
+			if (isOccupiedByColor(candidate, board, piece.color)) {
+				break
+			} else if (
+				isOccupiedByColor(candidate, board, getOppositeColor(piece.color))
+			) {
+				moves.push({ from, to: candidate })
+				break
+			} else {
+				moves.push({ from, to: candidate })
+				candidate = applyShift(candidate, shift)
+			}
+		}
+	}
+
 	return moves
 }

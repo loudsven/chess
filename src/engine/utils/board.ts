@@ -8,3 +8,6 @@ export const isOccupiedByColor = (
 	const piece = board.get(coordinates)
 	return !!piece && piece.color === color
 }
+
+export const getOppositeColor = (color: Color) =>
+	color === 'white' ? 'black' : 'white'
