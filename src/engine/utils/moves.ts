@@ -1,4 +1,4 @@
-import type { Coordinates, File, Rank } from '../types/board'
+import type { Color, Coordinates, File, Rank } from '../types/board'
 import type { Shift } from '../types/move'
 
 export const applyShift = (
@@ -28,3 +28,6 @@ export const applyShift = (
 	// Формируем новую координату в формате Coordinates (`a1`–`h8`)
 	return `${newFile}${newRank}` as Coordinates
 }
+
+export const applyDirection = (shift: Shift, color: Color): Shift =>
+	color === 'white' ? shift : { ...shift, rank: shift.rank * -1 }

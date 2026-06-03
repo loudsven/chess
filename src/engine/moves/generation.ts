@@ -1,9 +1,20 @@
-import { BISHOP_SHIFTS, KNIGHT_SHIFTS, ROOK_SHIFTS } from '../constants/moves'
+import {
+	BISHOP_SHIFTS,
+	KNIGHT_SHIFTS,
+	PAWN_ATTACK_SHIFTS,
+	PAWN_SHIFT,
+	ROOK_SHIFTS,
+} from '../constants/moves'
 import type { Coordinates } from '../types/board'
 import type { GameState } from '../types/game-state'
 import type { Move, Shift } from '../types/move'
-import { getOppositeColor, isOccupiedByColor } from '../utils/board'
-import { applyShift } from '../utils/moves'
+import {
+	getOppositeColor,
+	isOccupiedByColor,
+	isOnPromotionRank,
+	isOnStartRank,
+} from '../utils/board'
+import { applyDirection, applyShift } from '../utils/moves'
 
 export const generatePseudoLegalMoves = (
 	from: Coordinates,
@@ -13,7 +24,7 @@ export const generatePseudoLegalMoves = (
 
 	switch (piece.type) {
 		case 'pawn':
-			return []
+			return generatePawnPseudoLegalMoves(from, state)
 		case 'bishop':
 			return generateLongPiecePseudoLegalMoves(from, state)
 		case 'knight':
@@ -103,5 +114,53 @@ export const generateKingPseudoLegalMoves = (
 		}
 	}
 
+	return moves
+}
+
+export const generatePawnPseudoLegalMoves = (
+	from: Coordinates,
+	state: GameState,
+): Move[] => {
+	const moves: Move[] = []
+	const { board, enPassant } = state
+	const pawn = board.get(from)!
+
+	const generateForwardMoves = () => {
+		const shift = applyDirection(PAWN_SHIFT, pawn.color)
+
+		let candidate = applyShift(from, shift)
+		if (candidate && !board.has(candidate)) {
+			if (isOnStartRank(from, pawn.color)) {
+				candidate = applyShift(candidate, shift)
+				if (candidate && !board.has(candidate)) {
+					moves.push({ from, to: candidate, type: 'double-step-pawn' })
+				}
+			} else if (isOnPromotionRank(candidate, pawn.color)) {
+				moves.push({ from, to: candidate, type: 'promotion' })
+			} else {
+				moves.push({ from, to: candidate })
+			}
+		}
+	}
+
+	const generateAttackMoves = () => {
+		for (const shift of PAWN_ATTACK_SHIFTS) {
+			const candidate = applyShift(from, applyDirection(shift, pawn.color))
+			if (
+				(candidate &&
+					isOccupiedByColor(candidate, board, getOppositeColor(pawn.color))) ||
+				candidate === enPassant
+			) {
+				if (isOnPromotionRank(candidate, pawn.color)) {
+					moves.push({ from, to: candidate, type: 'promotion' })
+				} else {
+					moves.push({ from, to: candidate })
+				}
+			}
+		}
+	}
+
+	generateForwardMoves()
+	generateAttackMoves()
 	return moves
 }

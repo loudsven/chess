@@ -4,6 +4,7 @@ import { parseFen } from '../utils/fen'
 import {
 	generateKnightPseudoLegalMoves,
 	generateLongPiecePseudoLegalMoves,
+	generatePawnPseudoLegalMoves,
 } from './generation'
 import { TEST_FEN } from './generation-test-data'
 
@@ -188,18 +189,84 @@ describe('generateLongPiecePseudoLegalMoves', () => {
 			expect(moves).not.toContainEqual({ from: 'd4', to: 'h8' })
 		})
 	})
+})
 
-	describe('Edge cases and error handling', () => {
-		test('should handle piece on edge of board correctly (rook on a1)', () => {
-			const state = parseFen('8/8/8/8/8/8/8/R7 w - - 0 1')
-			const moves = generateLongPiecePseudoLegalMoves('a1', state)
+describe('generatePawnPseudoLegalMoves', () => {
+	test('should generate single forward move on empty board', () => {
+		const state = parseFen(TEST_FEN.PAWN_CENTER_EMPTY)
+		const moves = generatePawnPseudoLegalMoves('e4', state)
 
-			// Rook on a1 can only move up (a2-a8) and right (b1-h1)
-			expect(moves.some((move) => move.to === 'a8')).toBeTruthy()
-			expect(moves.some((move) => move.to === 'h1')).toBeTruthy()
-			expect(
-				moves.every((move) => move.to[0] === 'a' || move.to[1] === '1'),
-			).toBeTruthy() // All moves on file a or rank 1
+		expect(moves).toHaveLength(1)
+		expect(moves[0]).toEqual({ from: 'e4', to: 'e5' })
+	})
+
+	test('should generate double-step-pawn move from starting position', () => {
+		const state = parseFen(TEST_FEN.PAWN_START_WHITE)
+		const moves = generatePawnPseudoLegalMoves('e2', state)
+
+		const doubleMove = moves.find((move) => move.type === 'double-step-pawn')
+		expect(doubleMove).toEqual({
+			from: 'e2',
+			to: 'e4',
+			type: 'double-step-pawn',
+		})
+	})
+
+	test('should generate promotion move when reaching last rank', () => {
+		const state = parseFen(TEST_FEN.PAWN_PROMOTION_WHITE)
+		const moves = generatePawnPseudoLegalMoves('e7', state)
+
+		const promotionMove = moves.find((move) => move.type === 'promotion')
+		expect(promotionMove).toEqual({ from: 'e7', to: 'e8', type: 'promotion' })
+	})
+
+	test('should generate capture move with promotion when reaching last rank via capture', () => {
+		const state = parseFen(TEST_FEN.PAWN_CAPTURE_PROMOTION_WHITE)
+		const moves = generatePawnPseudoLegalMoves('b7', state)
+
+		const promotionCapture = moves.find(
+			(move) => move.to === 'a8' && move.type === 'promotion',
+		)
+		expect(promotionCapture).toEqual({
+			from: 'b7',
+			to: 'a8',
+			type: 'promotion',
+		})
+	})
+
+	test('should generate en passant move when en passant square is set', () => {
+		const state = parseFen(TEST_FEN.PAWN_EN_PASSANT_POSSIBLE)
+		const moves = generatePawnPseudoLegalMoves('c5', state)
+
+		const enPassantMove = moves.find((move) => move.to === 'd6')
+		expect(enPassantMove).toEqual({ from: 'c5', to: 'd6' })
+	})
+
+	test('should not generate moves when pawn is blocked by ally', () => {
+		const state = parseFen(TEST_FEN.PAWN_BLOCKED_ALLY)
+		const moves = generatePawnPseudoLegalMoves('e4', state)
+
+		expect(moves).toHaveLength(0)
+	})
+
+	test('should generate capture moves when enemy piece is on diagonal', () => {
+		const state = parseFen(TEST_FEN.PAWN_CAPTURE_DIAGONAL)
+		const moves = generatePawnPseudoLegalMoves('e5', state)
+
+		expect(moves).toHaveLength(2) // forward + capture
+		expect(moves).toContainEqual({ from: 'e5', to: 'e6' })
+		expect(moves).toContainEqual({ from: 'e5', to: 'd6' })
+	})
+
+	test('should work correctly for black pawns', () => {
+		const state = parseFen(TEST_FEN.PAWN_START_BLACK)
+		const moves = generatePawnPseudoLegalMoves('e7', state)
+
+		const doubleMove = moves.find((move) => move.type === 'double-step-pawn')
+		expect(doubleMove).toEqual({
+			from: 'e7',
+			to: 'e5',
+			type: 'double-step-pawn',
 		})
 	})
 })

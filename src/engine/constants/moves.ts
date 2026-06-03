@@ -25,3 +25,8 @@ export const BISHOP_SHIFTS: Shift[] = [
 	{ file: 1, rank: -1 }, // south-east
 	{ file: -1, rank: -1 }, // south-west
 ]
+export const PAWN_SHIFT: Shift = { file: 0, rank: 1 }
+export const PAWN_ATTACK_SHIFTS: Shift[] = [
+	{ file: -1, rank: 1 },
+	{ file: 1, rank: 1 },
+]
