@@ -1,9 +1,16 @@
 import type { Board, Color, Coordinates, Piece } from '../types/board'
-import type { Castle, GameState } from '../types/game-state'
+import type { Castle, EnPassant, GameState } from '../types/game-state'
 import type { Move } from '../types/move'
 
 export const simulateMove = (move: Move, state: GameState): GameState => {
-	const { board, castle, halfMoveClock, fullMoveNumber, currentTurn } = state
+	const {
+		board,
+		castle,
+		enPassant,
+		halfMoveClock,
+		fullMoveNumber,
+		currentTurn,
+	} = state
 	const newBoard = new Map(board)
 	const piece = board.get(move.from)!
 
@@ -22,6 +29,9 @@ export const simulateMove = (move: Move, state: GameState): GameState => {
 		handleCastle(newBoard, move.to)
 	}
 
+	if (piece.type === 'pawn' && move.to === enPassant) {
+		handleEnPassant(newBoard, enPassant)
+	}
 	const newCastle = updateCastlingRights(piece, castle)
 	const newEnPassant = calculateEnPassant(move)
 
@@ -32,6 +42,18 @@ export const simulateMove = (move: Move, state: GameState): GameState => {
 		castle: newCastle,
 		halfMoveClock: newHalfMoveClock,
 		fullMoveNumber: newFullMoveNumber,
+	}
+}
+
+const handleEnPassant = (board: Board, enPassant: EnPassant) => {
+	const [file, rank] = enPassant!.split('')!
+
+	if (rank === '3') {
+		const coord = (file + '4') as Coordinates
+		board.delete(coord)
+	} else if (rank === '6') {
+		const coord = (file + '5') as Coordinates
+		board.delete(coord)
 	}
 }
 
