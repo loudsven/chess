@@ -34,7 +34,7 @@ export const generatePseudoLegalMoves = (
 		case 'queen':
 			return generateLongPiecePseudoLegalMoves(from, state)
 		case 'king':
-			return []
+			return generateKingPseudoLegalMoves(from, state)
 		default:
 			return []
 	}
