@@ -6,3 +6,4 @@ export type Move = {
 	to: Coordinates
 	type?: MoveType
 }
+export type Shift = { file: number; rank: number }

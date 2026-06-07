@@ -8,6 +8,7 @@ import { simulateMove } from './simulation'
 import {
 	capturePieceFen as capturePieceFen,
 	resetHalfMoveClockFen,
+	TEST_FEN,
 	whiteKingSideCastleFen,
 } from './simulation-test-data'
 
@@ -79,5 +80,13 @@ describe('simulateMove', () => {
 		const newState = simulateMove(move, state)
 
 		expect(newState.halfMoveClock).toBe(6)
+	})
+
+	test.only('should handle capture en passant', () => {
+		const state = parseFen(TEST_FEN.EN_PASSANT)
+		const move: Move = { from: 'd5', to: 'e6' }
+		const newState = simulateMove(move, state)
+
+		expect(newState.board.has('e5')).toBeFalse()
 	})
 })
