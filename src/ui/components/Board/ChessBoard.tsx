@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { FILES, RANKS } from '../../../engine/constants/board'
 import type { Board, Coordinates, Piece } from '../../../engine/types/board'
 import styles from './ChessBoard.module.css'
+import ChessPiece from './Piece/ChessPiece'
 
 interface ChessBoardProps {
 	board: Board
@@ -58,6 +59,7 @@ const renderCell = (props: CellProps) => {
 	return (
 		<div className={styles.cell} key={coordinates}>
 			<div className={styles.coord}>{coordinates}</div>
+			{piece && <ChessPiece piece={piece} />}
 		</div>
 	)
 }
