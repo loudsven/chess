@@ -9,10 +9,12 @@ import ChessPiece from './Piece/ChessPiece'
 interface ChessBoardProps {
 	board: Board
 	isFlipped: boolean
+	highlightedCoordinates: Coordinates[]
+	onCellClick: (coordinates: Coordinates) => void
 }
 
 const ChessBoard = (props: ChessBoardProps) => {
-	const { board, isFlipped } = props
+	const { board, isFlipped, highlightedCoordinates, onCellClick } = props
 	const classes = clsx(styles.board)
 	const ranks = isFlipped ? RANKS : RANKS.toReversed()
 	const files = isFlipped ? FILES.toReversed() : FILES
@@ -42,6 +44,10 @@ const ChessBoard = (props: ChessBoardProps) => {
 						return renderCell({
 							coordinates: (file + rank) as Coordinates,
 							piece: board.get((file + rank) as Coordinates),
+							isHighlighted: highlightedCoordinates.includes(
+								(file + rank) as Coordinates,
+							),
+							onClick: onCellClick,
 						})
 					})
 				})}
@@ -52,12 +58,25 @@ const ChessBoard = (props: ChessBoardProps) => {
 interface CellProps {
 	coordinates: Coordinates
 	piece?: Piece
+	isHighlighted: boolean
+	onClick: (coordinates: Coordinates) => void
 }
 
 const renderCell = (props: CellProps) => {
-	const { coordinates, piece } = props
+	const { coordinates, piece, isHighlighted, onClick } = props
+
+	const handleClick = (coordinates: Coordinates) => {
+		onClick(coordinates)
+	}
+
+	const classes = clsx([styles.cell, isHighlighted && styles.highlighted])
+
 	return (
-		<div className={styles.cell} key={coordinates}>
+		<div
+			className={classes}
+			key={coordinates}
+			onClick={() => handleClick(coordinates)}
+		>
 			<div className={styles.coord}>{coordinates}</div>
 			{piece && <ChessPiece piece={piece} />}
 		</div>
