@@ -200,6 +200,13 @@ describe('generatePawnPseudoLegalMoves', () => {
 		expect(moves[0]).toEqual({ from: 'e4', to: 'e5' })
 	})
 
+	test('should generate single forward move on initial board', () => {
+		const state = parseFen(TEST_FEN.INITIAL_BOARD)
+		const moves = generatePawnPseudoLegalMoves('e2', state)
+
+		expect(moves).toContainEqual({ from: 'e2', to: 'e3' })
+	})
+
 	test('should generate double-step-pawn move from starting position', () => {
 		const state = parseFen(TEST_FEN.PAWN_START_WHITE)
 		const moves = generatePawnPseudoLegalMoves('e2', state)

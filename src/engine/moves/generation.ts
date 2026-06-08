@@ -131,6 +131,7 @@ export const generatePawnPseudoLegalMoves = (
 		let candidate = applyShift(from, shift)
 		if (candidate && !board.has(candidate)) {
 			if (isOnStartRank(from, pawn.color)) {
+				moves.push({ from, to: candidate })
 				candidate = applyShift(candidate, shift)
 				if (candidate && !board.has(candidate)) {
 					moves.push({ from, to: candidate, type: 'double-step-pawn' })

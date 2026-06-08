@@ -25,4 +25,5 @@ export const TEST_FEN = {
 	PAWN_BLOCKED_ALLY: '8/8/8/4P3/4P3/8/8/8 w - - 0 1',
 	PAWN_BLOCKED_ENEMY: '8/8/8/4P3/4p3/8/8/8 w - - 0 1',
 	EMPTY_BOARD: '8/8/8/8/8/8/8/8 w - - 0 1',
+	INITIAL_BOARD: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
 }
