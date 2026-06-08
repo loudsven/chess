@@ -1,5 +1,6 @@
 .container {
 	flex: 1;
+	min-height: 0;
 }
 
 .board {
@@ -9,7 +10,8 @@
 	background-color: var(--light);
 
 	display: grid;
-	grid-template-columns: repeat(8, 1fr);
+	grid-template-columns: repeat(8, calc(var(--size) / 8));
+	grid-template-rows: repeat(8, calc(var(--size) / 8));
 	width: var(--size);
 	height: var(--size);
 

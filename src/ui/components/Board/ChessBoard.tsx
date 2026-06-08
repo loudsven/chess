@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { useEffect, useRef } from 'react'
 
 import { FILES, RANKS } from '../../../engine/constants/board'
-import type { Board } from '../../../engine/types/board'
+import type { Board, Coordinates, Piece } from '../../../engine/types/board'
 import styles from './ChessBoard.module.css'
 
 interface ChessBoardProps {
@@ -11,7 +11,7 @@ interface ChessBoardProps {
 }
 
 const ChessBoard = (props: ChessBoardProps) => {
-	const { isFlipped } = props
+	const { board, isFlipped } = props
 	const classes = clsx(styles.board)
 	const ranks = isFlipped ? RANKS : RANKS.toReversed()
 	const files = isFlipped ? FILES.toReversed() : FILES
@@ -38,18 +38,26 @@ const ChessBoard = (props: ChessBoardProps) => {
 			<div className={classes}>
 				{ranks.map((rank) => {
 					return files.map((file) => {
-						return renderCell(file + rank)
+						return renderCell({
+							coordinates: (file + rank) as Coordinates,
+							piece: board.get((file + rank) as Coordinates),
+						})
 					})
 				})}
 			</div>
 		</div>
 	)
 }
+interface CellProps {
+	coordinates: Coordinates
+	piece?: Piece
+}
 
-const renderCell = (coord: string) => {
+const renderCell = (props: CellProps) => {
+	const { coordinates, piece } = props
 	return (
-		<div className={styles.cell}>
-			<div className={styles.coord}>{coord}</div>
+		<div className={styles.cell} key={coordinates}>
+			<div className={styles.coord}>{coordinates}</div>
 		</div>
 	)
 }
