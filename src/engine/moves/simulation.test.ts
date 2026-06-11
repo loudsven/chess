@@ -82,7 +82,7 @@ describe('simulateMove', () => {
 		expect(newState.halfMoveClock).toBe(6)
 	})
 
-	test.only('should handle capture en passant', () => {
+	test('should handle capture en passant', () => {
 		const state = parseFen(TEST_FEN.EN_PASSANT)
 		const move: Move = { from: 'd5', to: 'e6' }
 		const newState = simulateMove(move, state)

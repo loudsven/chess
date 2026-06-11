@@ -12,7 +12,7 @@ export const simulateMove = (move: Move, state: GameState): GameState => {
 		currentTurn,
 	} = state
 	const newBoard = new Map(board)
-	const piece = board.get(move.from)!
+	let piece: Piece = board.get(move.from)!
 
 	const [newHalfMoveClock, newFullMoveNumber] = updateCounters(
 		piece,
@@ -23,7 +23,15 @@ export const simulateMove = (move: Move, state: GameState): GameState => {
 		currentTurn,
 	)
 
+	if (move.type === 'promotion' && move.promotedPieceType) {
+		piece = { ...piece, type: move.promotedPieceType }
+	}
+
 	applyBasicMove(newBoard, move, piece)
+
+	if (move.type === 'promotion') {
+		handlePawnPromotion(newBoard, move)
+	}
 
 	if (move.type === 'castle') {
 		handleCastle(newBoard, move.to)
@@ -42,6 +50,13 @@ export const simulateMove = (move: Move, state: GameState): GameState => {
 		castle: newCastle,
 		halfMoveClock: newHalfMoveClock,
 		fullMoveNumber: newFullMoveNumber,
+	}
+}
+
+const handlePawnPromotion = (board: Board, move: Move) => {
+	const piece: Piece = board.get(move.to)!
+	if (move.type === 'promotion' && move.promotedPieceType) {
+		piece.type = move.promotedPieceType
 	}
 }
 
