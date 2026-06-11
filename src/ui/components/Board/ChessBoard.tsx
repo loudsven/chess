@@ -23,8 +23,9 @@ const ChessBoard = (props: ChessBoardProps) => {
 	useEffect(() => {
 		const container = containerRef.current
 		const observer = new ResizeObserver(([entry]) => {
-			const size = Math.min(entry.contentRect.width, entry.contentRect.height)
-			container?.style.setProperty('--size', `${size}px`)
+			const { width, height } = entry.contentRect
+			const size = Math.min(width, height)
+			container?.style.setProperty('--size', `${size - 1}px`)
 		})
 
 		if (!container) {
