@@ -1,19 +1,18 @@
 import type { PieceProps } from './ChessPiece'
-import styles from './ChessPiece.module.css'
+import ChessPieceSVG from './ChessPieceSVG'
 
 const Queen = (props: PieceProps) => {
 	const { color } = props
 
 	return color === 'white' ? (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				fill: 'currentColor',
 				stroke: '#5c5957',
 				strokeWidth: 1.5,
 				strokeLinejoin: 'round',
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g>
 				<path d="M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.7,10.9 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.3,10.9 L 14,25 L 6.5,13.5 L 9,26 z" />
@@ -29,10 +28,10 @@ const Queen = (props: PieceProps) => {
 				<circle cx="31" cy="9" r="2" />
 				<circle cx="39" cy="12" r="2" />
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	) : (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				fill: 'currentColor',
 				stroke: 'currentColor',
@@ -40,7 +39,6 @@ const Queen = (props: PieceProps) => {
 				strokeLinecap: 'round',
 				strokeLinejoin: 'round',
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g>
 				<path
@@ -70,7 +68,7 @@ const Queen = (props: PieceProps) => {
 					<path d="M 10.5,37.5 A 35,35 1 0 0 34.5,37.5" />
 				</g>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	)
 }
 

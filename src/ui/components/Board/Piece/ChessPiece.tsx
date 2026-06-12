@@ -8,27 +8,29 @@ import Rook from './Rook'
 
 interface ChessPieceProps {
 	piece: Piece
+	className?: string
 }
 
 export interface PieceProps {
 	color: Color
+	className?: string
 }
 
 const ChessPiece = (props: ChessPieceProps) => {
 	const { piece } = props
 	switch (piece.type) {
 		case 'pawn':
-			return <Pawn color={piece.color} />
+			return <Pawn {...props} color={piece.color} />
 		case 'knight':
-			return <Knight color={piece.color} />
+			return <Knight {...props} color={piece.color} />
 		case 'bishop':
-			return <Bishop color={piece.color} />
+			return <Bishop {...props} color={piece.color} />
 		case 'rook':
-			return <Rook color={piece.color} />
+			return <Rook {...props} color={piece.color} />
 		case 'queen':
-			return <Queen color={piece.color} />
+			return <Queen {...props} color={piece.color} />
 		case 'king':
-			return <King color={piece.color} />
+			return <King {...props} color={piece.color} />
 		default:
 			return <></>
 	}

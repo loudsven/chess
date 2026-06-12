@@ -1,10 +1,10 @@
 import type { PieceProps } from './ChessPiece'
-import styles from './ChessPiece.module.css'
+import ChessPieceSVG from './ChessPieceSVG'
 
 const Rook = (props: PieceProps) => {
 	const { color } = props
 	return color === 'white' ? (
-		<svg className={styles[color]} viewBox="0 0 45 45">
+		<ChessPieceSVG {...props}>
 			<g
 				style={{
 					opacity: 1,
@@ -44,9 +44,9 @@ const Rook = (props: PieceProps) => {
 					style={{ fill: 'none', stroke: '#5c5957', strokeLinejoin: 'miter' }}
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	) : (
-		<svg className={styles[color]} viewBox="0 0 45 45" {...props}>
+		<ChessPieceSVG {...props}>
 			<g
 				style={{
 					opacity: 1,
@@ -133,7 +133,7 @@ const Rook = (props: PieceProps) => {
 					}}
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	)
 }
 

@@ -1,12 +1,12 @@
 import type { PieceProps } from './ChessPiece'
-import styles from './ChessPiece.module.css'
+import ChessPieceSVG from './ChessPieceSVG'
 
 const Bishop = (props: PieceProps) => {
 	const { color } = props
 
 	return color === 'white' ? (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				opacity: 1,
 				fill: 'none',
@@ -20,7 +20,6 @@ const Bishop = (props: PieceProps) => {
 				strokeDasharray: 'none',
 				strokeOpacity: 1,
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g style={{ transform: 'translate(0, 0.6)' }}>
 				<g
@@ -39,10 +38,10 @@ const Bishop = (props: PieceProps) => {
 					style={{ fill: 'none', stroke: '#5c5957', strokeLinejoin: 'miter' }}
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	) : (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				opacity: 1,
 				fill: 'none',
@@ -56,7 +55,6 @@ const Bishop = (props: PieceProps) => {
 				strokeDasharray: 'none',
 				strokeOpacity: 1,
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g style={{ transform: 'translate(0, 0.6)' }}>
 				<g
@@ -75,7 +73,7 @@ const Bishop = (props: PieceProps) => {
 					style={{ fill: 'none', stroke: '#eeeed2', strokeLinejoin: 'miter' }}
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	)
 }
 

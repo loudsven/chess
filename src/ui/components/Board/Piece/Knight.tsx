@@ -1,12 +1,12 @@
 import type { PieceProps } from './ChessPiece'
-import styles from './ChessPiece.module.css'
+import ChessPieceSVG from './ChessPieceSVG'
 
 const Knight = (props: PieceProps) => {
 	const { color } = props
 
 	return color === 'white' ? (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				opacity: 1,
 				fill: 'none',
@@ -20,7 +20,6 @@ const Knight = (props: PieceProps) => {
 				strokeDasharray: 'none',
 				strokeOpacity: 1,
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g style={{ transform: 'translate(0, 0.3)' }}>
 				<path
@@ -41,10 +40,10 @@ const Knight = (props: PieceProps) => {
 					transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)"
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	) : (
-		<svg
-			className={styles[color]}
+		<ChessPieceSVG
+			{...props}
 			style={{
 				opacity: 1,
 				fill: 'none',
@@ -58,7 +57,6 @@ const Knight = (props: PieceProps) => {
 				strokeDasharray: 'none',
 				strokeOpacity: 1,
 			}}
-			viewBox="0 0 45 45"
 		>
 			<g style={{ transform: 'translate(0, 0.3)' }}>
 				<path
@@ -83,7 +81,7 @@ const Knight = (props: PieceProps) => {
 					style={{ fill: '#eeeed2', stroke: 'none' }}
 				/>
 			</g>
-		</svg>
+		</ChessPieceSVG>
 	)
 }
 
