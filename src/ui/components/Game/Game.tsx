@@ -5,7 +5,7 @@ import { simulateMove } from '../../../engine/moves/simulation'
 import { generateValidMoves } from '../../../engine/rules/moves'
 import type { Coordinates } from '../../../engine/types/board'
 import type { GameState } from '../../../engine/types/game-state'
-import type { Move } from '../../../engine/types/move'
+import type { Move, PromotedPieceType } from '../../../engine/types/move'
 import { parseFen } from '../../../engine/utils/fen'
 import ChessBoard from '../Board/ChessBoard'
 
@@ -14,7 +14,7 @@ export const Game = () => {
 	const [isFlipped, setIsFlipped] = useState(false)
 	const [selectedCellWithPiece, setSelectedCellWithPiece] =
 		useState<Coordinates | null>(null)
-
+	const [promotionMove, setPromotionMove] = useState<Move | null>(null)
 	const handleFlipButton = () => {
 		setIsFlipped((prev) => !prev)
 	}
@@ -24,6 +24,7 @@ export const Game = () => {
 		: []
 
 	const handleCellClick = (coordinates: Coordinates) => {
+		setPromotionMove(null)
 		const { board, currentTurn } = gameState
 		if (!selectedCellWithPiece) {
 			if (board.has(coordinates)) {
@@ -38,16 +39,29 @@ export const Game = () => {
 			) {
 				setSelectedCellWithPiece(coordinates)
 			} else {
-				if (validMoves.some((move) => move.to === coordinates)) {
-					setGameState((prev) => {
-						setSelectedCellWithPiece(null)
-						return simulateMove(
-							validMoves.find((move) => move.to === coordinates)!,
-							prev,
-						)
-					})
+				const move = validMoves.find((move) => move.to === coordinates)
+				if (move) {
+					if (move.type === 'promotion') {
+						setPromotionMove(move)
+					} else {
+						setGameState((prev) => {
+							setSelectedCellWithPiece(null)
+							return simulateMove(move, prev)
+						})
+					}
 				}
 			}
+		}
+	}
+
+	const handlePromotionSelect = (type: PromotedPieceType) => {
+		if (promotionMove && promotionMove.type === 'promotion') {
+			const move: Move = { ...promotionMove, promotedPieceType: type }
+			setGameState((prev) => {
+				setPromotionMove(null)
+				setSelectedCellWithPiece(null)
+				return simulateMove(move, prev)
+			})
 		}
 	}
 
@@ -58,7 +72,9 @@ export const Game = () => {
 				board={gameState.board}
 				highlightedCoordinates={validMoves.map((move) => move.to)}
 				isFlipped={isFlipped}
+				promotionCoordinates={promotionMove ? promotionMove.to : undefined}
 				onCellClick={handleCellClick}
+				onPromotionSelect={handlePromotionSelect}
 			/>
 		</>
 	)

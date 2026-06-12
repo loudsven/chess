@@ -3,19 +3,31 @@ import { useEffect, useRef } from 'react'
 
 import { FILES, RANKS } from '../../../engine/constants/board'
 import type { Board, Coordinates, Piece } from '../../../engine/types/board'
+import type { PromotedPieceType } from '../../../engine/types/move'
 import styles from './ChessBoard.module.css'
 import ChessPiece from './Piece/ChessPiece'
+import PromotionModal from './PromotionModal/PromotionModal'
+import { calculateChessBoardSize, calculatePromotionColor } from './utils'
 
 interface ChessBoardProps {
 	board: Board
 	isFlipped: boolean
 	highlightedCoordinates: Coordinates[]
+	promotionCoordinates?: Coordinates
+	onPromotionSelect: (type: PromotedPieceType) => void
 	onCellClick: (coordinates: Coordinates) => void
 }
 
 const ChessBoard = (props: ChessBoardProps) => {
-	const { board, isFlipped, highlightedCoordinates, onCellClick } = props
-	const classes = clsx(styles.board)
+	const {
+		board,
+		isFlipped,
+		highlightedCoordinates,
+		promotionCoordinates,
+		onPromotionSelect,
+		onCellClick,
+	} = props
+	const classes = clsx(styles.board, { [styles.flipped]: isFlipped })
 	const ranks = isFlipped ? RANKS : RANKS.toReversed()
 	const files = isFlipped ? FILES.toReversed() : FILES
 	const containerRef = useRef<HTMLDivElement>(null)
@@ -23,8 +35,7 @@ const ChessBoard = (props: ChessBoardProps) => {
 	useEffect(() => {
 		const container = containerRef.current
 		const observer = new ResizeObserver(([entry]) => {
-			const { width, height } = entry.contentRect
-			const size = Math.min(width, height)
+			const size = calculateChessBoardSize(entry.contentRect)
 			container?.style.setProperty('--size', `${size - 1}px`)
 		})
 
@@ -42,12 +53,13 @@ const ChessBoard = (props: ChessBoardProps) => {
 			<div className={classes}>
 				{ranks.map((rank) => {
 					return files.map((file) => {
+						const coordinates = (file + rank) as Coordinates
 						return renderCell({
-							coordinates: (file + rank) as Coordinates,
-							piece: board.get((file + rank) as Coordinates),
-							isHighlighted: highlightedCoordinates.includes(
-								(file + rank) as Coordinates,
-							),
+							coordinates,
+							piece: board.get(coordinates),
+							isHighlighted: highlightedCoordinates.includes(coordinates),
+							isPromotionModalShown: promotionCoordinates === coordinates,
+							onSelect: onPromotionSelect,
 							onClick: onCellClick,
 						})
 					})
@@ -60,15 +72,26 @@ interface CellProps {
 	coordinates: Coordinates
 	piece?: Piece
 	isHighlighted: boolean
+	isPromotionModalShown: boolean
+	onSelect: (type: PromotedPieceType) => void
 	onClick: (coordinates: Coordinates) => void
 }
 
 const renderCell = (props: CellProps) => {
-	const { coordinates, piece, isHighlighted, onClick } = props
+	const {
+		coordinates,
+		piece,
+		isHighlighted,
+		isPromotionModalShown,
+		onSelect,
+		onClick,
+	} = props
 
 	const handleClick = (coordinates: Coordinates) => {
 		onClick(coordinates)
 	}
+
+	const handleSelect = onSelect
 
 	const classes = clsx([styles.cell, isHighlighted && styles.highlighted])
 
@@ -80,6 +103,12 @@ const renderCell = (props: CellProps) => {
 		>
 			<div className={styles.coord}>{coordinates}</div>
 			{piece && <ChessPiece piece={piece} />}
+			{isPromotionModalShown && (
+				<PromotionModal
+					color={calculatePromotionColor(coordinates)}
+					onSelect={handleSelect}
+				/>
+			)}
 		</div>
 	)
 }

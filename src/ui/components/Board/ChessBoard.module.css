@@ -6,12 +6,13 @@
 .board {
 	--light: #eeeed2;
 	--dark: #769656;
+	--cell-size: calc(var(--size) / 8);
 
 	background-color: var(--light);
 
 	display: grid;
-	grid-template-columns: repeat(8, calc(var(--size) / 8));
-	grid-template-rows: repeat(8, calc(var(--size) / 8));
+	grid-template-columns: repeat(8, var(--cell-size));
+	grid-template-rows: repeat(8, var(--cell-size));
 	width: var(--size);
 	height: var(--size);
 
@@ -70,4 +71,48 @@
 			color: var(--light);
 		}
 	}
+}
+
+.board {
+	--white-promotion-direction: column;
+	--black-promotion-direction: column-reverse;
+	--white-promotion-top: 0;
+	--white-promotion-bottom: initial;
+	--black-promotion-top: initial;
+	--black-promotion-bottom: 0;
+
+	.modal {
+		overflow: hidden;
+		position: absolute;
+		width: var(--cell-size);
+		background-color: #fefefe;
+		z-index: 800;
+		left: 0;
+		display: flex;
+		box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.3);
+
+		button {
+			height: var(--cell-size);
+			border: none;
+			background-color: transparent;
+		}
+	}
+	.modal.white {
+		flex-direction: var(--white-promotion-direction);
+		top: var(--white-promotion-top);
+		bottom: var(--white-promotion-bottom);
+	}
+	.modal.black {
+		flex-direction: var(--black-promotion-direction);
+		top: var(--black-promotion-top);
+		bottom: var(--black-promotion-bottom);
+	}
+}
+.board.flipped {
+	--white-promotion-direction: column-reverse;
+	--black-promotion-direction: column;
+	--white-promotion-top: initial;
+	--white-promotion-bottom: 0;
+	--black-promotion-top: 0;
+	--black-promotion-bottom: initial;
 }
