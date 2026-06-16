@@ -4,6 +4,7 @@ export type Coordinates = `${File}${Rank}`
 export type Color = 'white' | 'black'
 export type PieceType = 'pawn' | 'knight' | 'bishop' | 'rook' | 'queen' | 'king'
 export type Piece = {
+	id: string
 	color: Color
 	type: PieceType
 }

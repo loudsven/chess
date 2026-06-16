@@ -15,7 +15,7 @@ import {
 describe('simulateMove', () => {
 	test('should move a piece from one square to another', () => {
 		const state = parseFen(INITIAL_FEN)
-		const piece: Piece = { type: 'pawn', color: 'white' }
+		const piece: Piece = state.board.get('e2')!
 		const move: Move = {
 			from: 'e2',
 			to: 'e4',
@@ -32,7 +32,7 @@ describe('simulateMove', () => {
 
 	test('should handle capture of opponent piece', () => {
 		const state = parseFen(capturePieceFen)
-		const piece: Piece = { type: 'knight', color: 'white' }
+		const piece: Piece = state.board.get('f3')!
 		const move: Move = { from: 'f3', to: 'e5' }
 		const newState = simulateMove(move, state)
 
