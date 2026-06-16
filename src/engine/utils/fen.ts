@@ -1,3 +1,5 @@
+import { nanoid } from 'nanoid'
+
 import type {
 	Board,
 	Color,
@@ -31,7 +33,7 @@ export const parseBoardFen = (boardFen: string): Board => {
 	const board: Board = new Map()
 	const rows = boardFen.split('/')
 
-	const pieceMap: Record<string, Piece> = {
+	const pieceMap: Record<string, Omit<Piece, 'id'>> = {
 		r: { color: 'black', type: 'rook' },
 		n: { color: 'black', type: 'knight' },
 		b: { color: 'black', type: 'bishop' },
@@ -59,7 +61,7 @@ export const parseBoardFen = (boardFen: string): Board => {
 				const rank = (8 - rowIndex) as Rank
 				const coordinates: Coordinates = `${file}${rank}`
 
-				const piece: Piece = pieceMap[char]
+				const piece: Piece = { ...pieceMap[char], id: nanoid() }
 
 				board.set(coordinates, piece)
 
