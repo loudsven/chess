@@ -1,9 +1,10 @@
+import { useDroppable } from '@dnd-kit/react'
 import clsx from 'clsx'
 
-import type { Coordinates, Piece } from '../../../../engine/types/board'
+import type { Color, Coordinates, Piece } from '../../../../engine/types/board'
 import type { PromotedPieceType } from '../../../../engine/types/move'
 import styles from '../ChessBoard.module.css'
-import ChessPiece from '../Piece/ChessPiece'
+import DraggableChessPiece from '../Piece/DraggableChessPiece'
 import PromotionModal from '../PromotionModal/PromotionModal'
 import { calculatePromotionColor } from '../utils'
 
@@ -11,6 +12,7 @@ interface ChessCellProps {
 	coordinates: Coordinates
 	isHighlighted: boolean
 	isPromotionModalShown: boolean
+	currentTurn: Color
 	piece?: Piece
 	onClick: (coordinates: Coordinates) => void
 	onPromotionSelect: (type: PromotedPieceType) => void
@@ -22,6 +24,7 @@ const ChessCell = (props: ChessCellProps) => {
 		piece,
 		isHighlighted,
 		isPromotionModalShown,
+		currentTurn,
 		onClick,
 		onPromotionSelect,
 	} = props
@@ -29,15 +32,24 @@ const ChessCell = (props: ChessCellProps) => {
 	const classes = clsx([styles.cell, isHighlighted && styles.highlighted])
 	const handleClick = onClick
 	const handleSelect = onPromotionSelect
+	const { ref } = useDroppable({ id: coordinates, data: { coordinates } })
 
 	return (
 		<div
 			className={classes}
+			data-cell={coordinates}
 			key={coordinates}
+			ref={ref}
 			onClick={() => handleClick(coordinates)}
 		>
-			<div className={styles.coord} />
-			{piece && <ChessPiece piece={piece} />}
+			<div className={styles.coord}>{coordinates}</div>
+			{piece && (
+				<DraggableChessPiece
+					from={coordinates}
+					isDisabled={currentTurn !== piece.color}
+					piece={piece}
+				/>
+			)}
 			{isPromotionModalShown && (
 				<PromotionModal
 					color={calculatePromotionColor(coordinates)}

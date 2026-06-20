@@ -20,8 +20,15 @@
 		padding: 0.2rem;
 		position: relative;
 
+		svg {
+			transition: transform 0.3s;
+			&:focus {
+				outline: none;
+			}
+		}
+
 		&.highlighted svg {
-			scale: 80%;
+			transform: scale(0.8);
 		}
 
 		&.highlighted::before {
@@ -48,6 +55,7 @@
 			transform: translate(-50%, -50%);
 		}
 		.coord {
+			z-index: 2000;
 			position: absolute;
 			font-family: monospace;
 			color: var(--dark);

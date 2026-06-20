@@ -70,6 +70,7 @@ export const Game = () => {
 			<button onClick={handleFlipButton}>Flip</button>
 			<ChessBoard
 				board={gameState.board}
+				currentTurn={gameState.currentTurn}
 				highlightedCoordinates={validMoves.map((move) => move.to)}
 				isFlipped={isFlipped}
 				promotionCoordinates={promotionMove ? promotionMove.to : undefined}

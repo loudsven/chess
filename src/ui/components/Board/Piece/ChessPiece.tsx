@@ -1,3 +1,5 @@
+import type { Ref } from 'react'
+
 import type { Color, Piece } from '../../../../engine/types/board'
 import Bishop from './Bishop'
 import King from './King'
@@ -6,12 +8,14 @@ import Pawn from './Pawn'
 import Queen from './Queen'
 import Rook from './Rook'
 
-interface ChessPieceProps {
+export interface ChessPieceProps {
+	ref?: Ref<SVGSVGElement>
 	piece: Piece
 	className?: string
 }
 
 export interface PieceProps {
+	ref?: Ref<SVGSVGElement>
 	color: Color
 	className?: string
 }
