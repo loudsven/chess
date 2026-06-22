@@ -47,6 +47,7 @@ const ChessCell = (props: ChessCellProps) => {
 				<DraggableChessPiece
 					from={coordinates}
 					isDisabled={currentTurn !== piece.color}
+					key={piece.id}
 					piece={piece}
 				/>
 			)}

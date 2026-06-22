@@ -11,7 +11,7 @@ export interface DraggableChessPieceProps extends ChessPieceProps {
 const DraggableChessPiece = (props: DraggableChessPieceProps) => {
 	const { piece, from, isDisabled } = props
 	const { ref } = useDraggable({
-		id: from, // wrong id to disable move animation but keep cancel animation coz of animation bug
+		id: piece.id, 
 		data: { from },
 		disabled: isDisabled,
 	})
