@@ -15,3 +15,21 @@ export type GameState = {
 	fullMoveNumber: number
 	castle: Castle
 }
+
+export type Result =
+	| { isOver: false }
+	| {
+			isOver: true
+			winner: Color
+			reason: 'checkmate' | 'timeout' | 'resignation'
+	  }
+	| {
+			isOver: true
+			winner: null
+			reason:
+				| 'stalemate'
+				| 'draw agreement'
+				| 'threefold repetition'
+				| 'fifty move rule'
+				| 'insufficient material'
+	  }

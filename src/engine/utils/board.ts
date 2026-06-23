@@ -19,3 +19,9 @@ export const isOnPromotionRank = (to: Coordinates, color: Color): boolean => {
 	const rank = parseInt(to[1], 10)
 	return color === 'white' ? rank === 8 : rank === 1
 }
+
+export const isLightCell = (coordinates: Coordinates) => {
+	const file = coordinates.charCodeAt(0) - 97
+	const rank = Number(coordinates[1]) - 1
+	return (file + rank) % 2 === 0
+}
