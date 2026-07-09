@@ -7,3 +7,12 @@ generateCastleMoves
 проверять 2 след клетки под атакой ли они
 	для king side f,g
 	для queen side c,d
+
+gameover
+result: black, white
+description: time, checkmate, resigned
+
+result: draw
+description: stalemate, agreement, insufficient material, threefold repetition, fifty‑move rule, Time expired, but insufficient material to mate
+
+
