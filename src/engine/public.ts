@@ -20,6 +20,17 @@ export class Chess {
 		this._listeners = new Set()
 	}
 
+	reset = (): void => {
+		this._state = parseFen(INITIAL_FEN)
+
+		this._positionCount.clear()
+		this._positionCount.set(getPartialFen(this._state), 1)
+
+		this._snapshotCache = null
+
+		this._listeners.forEach((cb) => cb())
+	}
+
 	move = (move: Move): void => {
 		this._state = simulateMove(move, this._state)
 		const partialFen = getPartialFen(this._state)
