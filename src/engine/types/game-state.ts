@@ -16,7 +16,7 @@ export type GameState = {
 	castle: Castle
 }
 
-export type Result =
+export type GameStatus =
 	| { isOver: false }
 	| {
 			isOver: true
