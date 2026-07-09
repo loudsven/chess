@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
 import ChessBoard from '../Board/ChessBoard'
+import { GameOverModal } from '../GameOverModal/GameOverModal'
 import { useBoardInteraction } from './useBoardInteraction'
 import { useGame } from './useGame'
 
 export const Game = () => {
-	const { board, turn, move, moves } = useGame()
+	const { board, turn, move, status, moves, handleResetButtonClick } = useGame()
 
 	const [isFlipped, setIsFlipped] = useState(false)
 
@@ -31,6 +32,7 @@ export const Game = () => {
 				onCellClick={interaction.handleCellClick}
 				onPromotionSelect={interaction.handlePromotionSelect}
 			/>
+			<GameOverModal status={status} onNewGame={handleResetButtonClick} />
 		</>
 	)
 }
