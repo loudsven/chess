@@ -26,7 +26,7 @@ export const calculateGameStatus = (
 	if (hasInsufficientMaterial(state)) {
 		return {
 			isOver: true,
-			reason: 'insufficient material',
+			reason: 'insufficient-material',
 			winner: null,
 		}
 	}
@@ -34,7 +34,7 @@ export const calculateGameStatus = (
 	if (state.halfMoveClock >= 100) {
 		return {
 			isOver: true,
-			reason: 'fifty move rule',
+			reason: 'fifty-move-rule',
 			winner: null,
 		}
 	}
@@ -42,7 +42,7 @@ export const calculateGameStatus = (
 	if (positionCount && isThreefoldRepetition(positionCount)) {
 		return {
 			isOver: true,
-			reason: 'threefold repetition',
+			reason: 'threefold-repetition',
 			winner: null,
 		}
 	}

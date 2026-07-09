@@ -16,20 +16,24 @@ export type GameState = {
 	castle: Castle
 }
 
+export type WinReason = 'checkmate' | 'timeout' | 'resignation'
+
+export type DrawReason =
+	| 'stalemate'
+	| 'draw-agreement'
+	| 'threefold-repetition'
+	| 'fifty-move-rule'
+	| 'insufficient-material'
+
 export type GameStatus =
 	| { isOver: false }
 	| {
 			isOver: true
 			winner: Color
-			reason: 'checkmate' | 'timeout' | 'resignation'
+			reason: WinReason
 	  }
 	| {
 			isOver: true
 			winner: null
-			reason:
-				| 'stalemate'
-				| 'draw agreement'
-				| 'threefold repetition'
-				| 'fifty move rule'
-				| 'insufficient material'
+			reason: DrawReason
 	  }
