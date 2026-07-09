@@ -11,5 +11,6 @@ export function useGame() {
 		...snapshot,
 		move: game.move,
 		moves: game.moves,
+		handleResetButtonClick: game.reset,
 	}
 }
