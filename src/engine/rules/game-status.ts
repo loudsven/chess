@@ -1,8 +1,11 @@
-import type { GameState, Result } from '../types/game-state'
+import type { GameState, GameStatus } from '../types/game-state'
 import { getOppositeColor, isLightCell } from '../utils/board'
 import { generateAllValidMovesForColor, isKingInCheck } from './moves'
 
-export const calculateGameOver = (state: GameState): Result => {
+export const calculateGameStatus = (
+	state: GameState,
+	positionCount?: Map<string, number>,
+): GameStatus => {
 	const validMoves = generateAllValidMovesForColor(state, state.currentTurn)
 	if (validMoves.length === 0) {
 		if (isKingInCheck(state, state.currentTurn)) {
@@ -36,14 +39,13 @@ export const calculateGameOver = (state: GameState): Result => {
 		}
 	}
 
-	// TODO: Implement threefold repetition detection
-	// if (isThreefoldRepetition(state)) {
-	// 	return {
-	// 		isOver: true,
-	// 		reason: 'threefold repetition',
-	// 		winner: null,
-	// 	}
-	// }
+	if (positionCount && isThreefoldRepetition(positionCount)) {
+		return {
+			isOver: true,
+			reason: 'threefold repetition',
+			winner: null,
+		}
+	}
 
 	return { isOver: false }
 }
@@ -116,4 +118,15 @@ export const hasInsufficientMaterial = (state: GameState): boolean => {
 	const bishopsOnSameColor = allWhiteBishopColors[0] === allBlackBishopColors[0]
 
 	return bishopsOnSameColor
+}
+
+export const isThreefoldRepetition = (
+	positionCount: Map<string, number>,
+): boolean => {
+	for (const count of positionCount.values()) {
+		if (count === 3) {
+			return true
+		}
+	}
+	return false
 }

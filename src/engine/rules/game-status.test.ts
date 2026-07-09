@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 
 import { parseFen } from '../utils/fen'
-import { hasInsufficientMaterial } from './gameover'
-import { TEST_FEN, TEST_FEN_FALSE } from './gameover-test-data'
+import { hasInsufficientMaterial } from './game-status'
+import { TEST_FEN, TEST_FEN_FALSE } from './game-status-test-data'
 
 describe('hasInsufficientMaterial', () => {
 	it('should return true when only kings are left on the board', () => {
